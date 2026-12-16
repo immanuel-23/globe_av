@@ -63,6 +63,8 @@ export default function Navbar() {
       mm.add('(max-width: 1023px) and (prefers-reduced-motion: no-preference)', () => {
         if (open) {
           gsap.fromTo(links, { opacity: 0, x: -16 }, { opacity: 1, x: 0, duration: 0.35, stagger: 0.03, ease: 'power3.out' })
+        } else {
+          gsap.set(links, { opacity: 1, x: 0, clearProps: 'opacity,transform' })
         }
       })
       return () => mm.revert()
@@ -82,7 +84,8 @@ export default function Navbar() {
     }`
 
   return (
-    <header className={`fixed top-0 inset-x-0 z-50 ${shell}`}>
+    <>
+    <header className={`fixed top-0 inset-x-0 z-[60] ${open ? 'pro-nav-shell is-scrolled-dark' : shell}`}>
       <div className="pro-container flex items-center justify-between h-[4.25rem] lg:h-[4.75rem] gap-3 lg:gap-4">
         <a href="#hero" className="flex items-center shrink-0 min-h-11" aria-label={site.name}>
           <img
@@ -151,7 +154,9 @@ export default function Navbar() {
 
         <button
           type="button"
-          className={`lg:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-md tap-active ${isLight ? 'text-av-night' : 'text-white'}`}
+          className={`lg:hidden min-h-11 min-w-11 inline-flex items-center justify-center rounded-md tap-active ${
+            open ? 'text-white' : isLight ? 'text-av-night' : 'text-white'
+          }`}
           aria-expanded={open}
           aria-controls="mobile-nav"
           onClick={() => setOpen((v) => !v)}
@@ -161,8 +166,10 @@ export default function Navbar() {
         </button>
       </div>
 
-      <LinkPanel ref={panelRef} open={open} activeId={activeId} onClose={() => setOpen(false)} />
     </header>
+
+    <LinkPanel ref={panelRef} open={open} activeId={activeId} onClose={() => setOpen(false)} />
+    </>
   )
 }
 
@@ -171,19 +178,30 @@ const LinkPanel = forwardRef(function LinkPanel({ open, activeId, onClose }, ref
     <div
       ref={ref}
       id="mobile-nav"
-      className={`lg:hidden fixed inset-0 top-[4.25rem] bg-av-night/98 backdrop-blur-md transition-opacity duration-300 ${
-        open ? 'opacity-100 pointer-events-auto' : 'opacity-0 pointer-events-none'
+      className={`lg:hidden fixed inset-0 z-[55] transition-[visibility,opacity] duration-300 ${
+        open ? 'visible opacity-100 pointer-events-auto' : 'invisible opacity-0 pointer-events-none'
       }`}
       aria-hidden={!open}
     >
-      <nav className="pro-container flex flex-col gap-1 py-6 overflow-y-auto max-h-[calc(100dvh-4.25rem)] pb-32" aria-label="Mobile">
+      <button
+        type="button"
+        className="absolute inset-0 bg-av-night/85 backdrop-blur-sm"
+        aria-label="Close menu"
+        tabIndex={open ? 0 : -1}
+        onClick={onClose}
+      />
+      <nav
+        className="relative z-[1] pro-container pt-[calc(4.25rem+0.75rem)] pb-[calc(1rem+env(safe-area-inset-bottom))] max-h-[100dvh] overflow-y-auto"
+        aria-label="Mobile"
+      >
+        <div className="flex flex-col gap-0 rounded-lg border border-white/10 bg-av-night overflow-hidden shadow-[0_24px_80px_-20px_rgba(0,0,0,0.65)]">
         {navLinks.map((link) => (
           <a
             key={link.id}
             href={`#${link.id}`}
             onClick={onClose}
-            className={`mobile-nav-link min-h-12 flex items-center px-3 text-base border-b border-white/5 hover:text-av-blue ${
-              activeId === link.id ? 'text-av-blue font-semibold' : 'text-white/90'
+            className={`mobile-nav-link min-h-12 flex items-center px-4 text-base border-b border-white/10 hover:bg-white/5 hover:text-av-blue ${
+              activeId === link.id ? 'text-av-blue font-semibold' : 'text-white'
             }`}
           >
             {link.label}
@@ -192,10 +210,11 @@ const LinkPanel = forwardRef(function LinkPanel({ open, activeId, onClose }, ref
         <a
           href="#contact"
           onClick={onClose}
-          className="mobile-nav-link mt-6 min-h-12 flex items-center justify-center rounded-md bg-av-blue text-av-night font-semibold"
+          className="mobile-nav-link m-4 min-h-12 flex items-center justify-center rounded-md bg-av-blue text-av-night font-semibold shrink-0"
         >
           Send enquiry
         </a>
+        </div>
       </nav>
     </div>
   )
