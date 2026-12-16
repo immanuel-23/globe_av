@@ -1,5 +1,6 @@
 import Navbar from './components/Navbar'
 import MobileActionBar from './components/MobileActionBar'
+import PageMotion from './components/PageMotion'
 import Footer from './components/Footer'
 import HeroSection from './sections/HeroSection'
 import AboutSection from './sections/AboutSection'
@@ -16,8 +17,9 @@ import ContactSection from './sections/ContactSection'
 export default function App() {
   return (
     <>
+      <PageMotion />
       <Navbar />
-      <main>
+      <main className="main-scroll pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">
         <HeroSection />
         <AboutSection />
         <ProcessSection />

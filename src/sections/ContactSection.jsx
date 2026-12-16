@@ -6,31 +6,23 @@ import { contact, site } from '../data/content'
 
 export default function ContactSection() {
   return (
-    <section id="contact" data-nav-surface="light" className="section-pad band-light pb-28 lg:pb-24">
-      <ScrollReveal className="container-av">
-        <SectionHeading
-          title={site.closingHeadline}
-          subtitle={site.tagline}
-          light
-          eyebrow="Contact"
-          align="center"
-        />
-        <div className="grid lg:grid-cols-5 gap-10 lg:gap-12 mt-4">
-          <div data-reveal className="lg:col-span-2 space-y-6">
-            <p className="font-semibold text-lg">{site.name}</p>
-            <address className="not-italic text-av-night/80 leading-relaxed">
-              <div className="flex gap-3">
-                <MapPin className="shrink-0 text-av-blue mt-1" size={20} aria-hidden />
-                <span>
-                  {contact.address.line1}
-                  <br />
-                  {contact.address.line2}
-                  <br />
-                  {contact.address.line3}
-                </span>
-              </div>
+    <section id="contact" data-nav-surface="light" className="section-pad pro-surface-white pb-28 lg:pb-24">
+      <ScrollReveal className="pro-container">
+        <SectionHeading title={site.closingHeadline} subtitle={site.tagline} light eyebrow="Contact" align="center" />
+        <div className="pro-split pro-split--50 gap-10 lg:gap-14 mt-2 items-start">
+          <div data-reveal className="space-y-7">
+            <p className="display-heading text-xl text-av-night">{site.name}</p>
+            <address className="not-italic flex gap-3 pro-body-copy">
+              <MapPin className="shrink-0 text-av-blue mt-1" size={20} aria-hidden />
+              <span>
+                {contact.address.line1}
+                <br />
+                {contact.address.line2}
+                <br />
+                {contact.address.line3}
+              </span>
             </address>
-            <ul className="space-y-3">
+            <ul className="space-y-2 border-t border-av-surface-muted pt-6">
               {contact.phones.map((phone) => (
                 <li key={phone.tel}>
                   <a
@@ -52,10 +44,10 @@ export default function ContactSection() {
                 </a>
               </li>
             </ul>
-            <p className="text-sm font-semibold text-av-green tracking-wide">{site.allIndiaBadge}</p>
+            <p className="text-xs font-semibold tracking-[0.16em] uppercase text-av-green">{site.allIndiaBadge}</p>
           </div>
-          <div data-reveal data-reveal-delay="0.1" className="lg:col-span-3 card-elevated p-6 md:p-8">
-            <h3 className="display-heading text-2xl mb-6">Send enquiry</h3>
+          <div data-reveal data-reveal-delay="0.1" className="pro-card pro-card-pad rounded-lg">
+            <h3 className="display-heading text-xl sm:text-2xl mb-6 text-av-night">Send enquiry</h3>
             <EnquiryForm />
           </div>
         </div>

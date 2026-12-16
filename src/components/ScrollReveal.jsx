@@ -5,7 +5,30 @@ import { useGSAP } from '@gsap/react'
 
 gsap.registerPlugin(ScrollTrigger)
 
-const EASE_IN = 'power3.out'
+const EASE = 'power3.out'
+
+function animateElements(els, { y, scale, duration }) {
+  els.forEach((el) => {
+    const delay = Number(el.dataset.revealDelay || 0)
+    gsap.fromTo(
+      el,
+      { opacity: 0, y, scale, transformOrigin: '50% 85%' },
+      {
+        opacity: 1,
+        y: 0,
+        scale: 1,
+        duration,
+        delay,
+        ease: EASE,
+        scrollTrigger: {
+          trigger: el,
+          start: 'top 94%',
+          toggleActions: 'play none none reverse',
+        },
+      },
+    )
+  })
+}
 
 export default function ScrollReveal({ children, className = '', y = 56, scale = 0.98 }) {
   const root = useRef(null)
@@ -21,27 +44,12 @@ export default function ScrollReveal({ children, className = '', y = 56, scale =
         gsap.set(els, { opacity: 1, y: 0, scale: 1, clearProps: 'transform,opacity' })
       })
 
-      mm.add('(prefers-reduced-motion: no-preference)', () => {
-        els.forEach((el) => {
-          const delay = Number(el.dataset.revealDelay || 0)
-          gsap.fromTo(
-            el,
-            { opacity: 0, y, scale, transformOrigin: '50% 80%' },
-            {
-              opacity: 1,
-              y: 0,
-              scale: 1,
-              duration: 0.9,
-              delay,
-              ease: EASE_IN,
-              scrollTrigger: {
-                trigger: el,
-                start: 'top 92%',
-                toggleActions: 'play none none reverse',
-              },
-            },
-          )
-        })
+      mm.add('(max-width: 767px) and (prefers-reduced-motion: no-preference)', () => {
+        animateElements(els, { y: Math.min(y, 32), scale: 0.99, duration: 0.65 })
+      })
+
+      mm.add('(min-width: 768px) and (prefers-reduced-motion: no-preference)', () => {
+        animateElements(els, { y, scale, duration: 0.9 })
       })
 
       return () => mm.revert()

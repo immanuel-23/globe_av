@@ -1,4 +1,6 @@
 @import 'tailwindcss';
+@import './styles/layout-system.css';
+@import './styles/micro-interactions.css';
 
 @theme {
   --color-av-night: #0b0f14;
@@ -47,16 +49,26 @@
   }
 
   .section-pad {
-    @apply px-4 sm:px-6 lg:px-8 py-16 md:py-20 lg:py-24;
+    @apply relative py-16 sm:py-20 lg:py-28;
+  }
+
+  .tap-active {
+    @apply transition-transform duration-150 active:scale-[0.97];
+  }
+
+  @media (hover: none) {
+    .card-elevated:active {
+      @apply scale-[0.99] shadow-[0_12px_30px_-18px_rgba(24,168,222,0.25)];
+    }
   }
 
   .container-av {
-    @apply mx-auto max-w-7xl w-full;
+    @apply mx-auto w-full max-w-[76rem] px-5 sm:px-8 lg:px-10;
   }
 
   .display-heading {
     font-family: var(--font-display);
-    @apply font-bold tracking-wide uppercase;
+    @apply font-bold tracking-[0.06em] uppercase;
   }
 
   .glow-blue {
@@ -102,11 +114,6 @@
 
   .card-elevated {
     @apply bg-white rounded-2xl border border-av-surface-muted shadow-[0_12px_40px_-18px_rgba(11,15,20,0.18)];
-    @apply transition-[transform,box-shadow] duration-300 ease-[var(--ease-av)];
-  }
-
-  .card-elevated:hover {
-    @apply shadow-[0_20px_50px_-20px_rgba(24,168,222,0.35)] -translate-y-0.5;
   }
 
   .card-dark {

@@ -1,0 +1,454 @@
+/* Globe AV — CSS micro-interactions (GPU-friendly, no content changes) */
+
+@layer utilities {
+  :root {
+    --motion-fast: 300ms;
+    --motion-base: 500ms;
+    --motion-slow: 700ms;
+    --motion-bg: 20s;
+    --ease-smooth: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  }
+
+  /* —— 1. Magnetic-style buttons (CSS hover lift) —— */
+  .btn-magnetic {
+    position: relative;
+    isolation: isolate;
+    transition:
+      transform var(--motion-fast) var(--ease-smooth),
+      box-shadow var(--motion-base) var(--ease-smooth),
+      background-color var(--motion-fast) ease,
+      color var(--motion-fast) ease,
+      border-color var(--motion-fast) ease;
+    will-change: transform;
+  }
+
+  @media (hover: hover) {
+    .btn-magnetic:hover {
+      transform: translateY(-2px) scale(1.02);
+      box-shadow: 0 14px 36px -14px color-mix(in srgb, var(--color-av-blue) 45%, transparent);
+    }
+
+    .btn-magnetic:active {
+      transform: translateY(0) scale(0.99);
+      transition-duration: 150ms;
+    }
+  }
+
+  /* —— 2 & 6. Image reveal + scale —— */
+  .img-reveal {
+    overflow: hidden;
+    transform: translateZ(0);
+  }
+
+  .img-reveal > img,
+  .img-reveal .img-reveal-target {
+    object-fit: cover;
+    transform: scale(1.06);
+    transition: transform var(--motion-slow) var(--ease-out), opacity var(--motion-base) var(--ease-smooth);
+  }
+
+  .img-reveal > img:not(.absolute) {
+    width: 100%;
+    height: 100%;
+  }
+
+  @media (hover: hover) {
+    .img-reveal:hover img,
+    .img-reveal:hover .img-reveal-target,
+    .group:hover .img-reveal img,
+    .group:hover .img-reveal .img-reveal-target {
+      transform: scale(1);
+    }
+  }
+
+  .content-img {
+    animation: img-enter var(--motion-slow) var(--ease-out) both;
+  }
+
+  @keyframes img-enter {
+    from {
+      opacity: 0;
+      transform: scale(1.04);
+    }
+    to {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+
+  @supports (animation-timeline: view()) {
+    .img-reveal-scroll img {
+      animation: img-scroll-reveal linear both;
+      animation-timeline: view();
+      animation-range: entry 8% cover 35%;
+    }
+
+    @keyframes img-scroll-reveal {
+      from {
+        opacity: 0.65;
+        transform: scale(1.08);
+      }
+      to {
+        opacity: 1;
+        transform: scale(1);
+      }
+    }
+  }
+
+  /* —— 3. Animated gradient bands —— */
+  .band-gradient-animated {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .band-gradient-animated::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    opacity: 0.55;
+    background: linear-gradient(
+      125deg,
+      color-mix(in srgb, var(--color-av-blue) 14%, transparent) 0%,
+      transparent 35%,
+      color-mix(in srgb, var(--color-av-green) 10%, transparent) 55%,
+      transparent 75%,
+      color-mix(in srgb, var(--color-av-blue) 8%, transparent) 100%
+    );
+    background-size: 220% 220%;
+    animation: gradient-drift var(--motion-bg) ease-in-out infinite;
+  }
+
+  .band-gradient-animated > * {
+    position: relative;
+    z-index: 1;
+  }
+
+  .band-dark.band-gradient-animated::before {
+    opacity: 0.35;
+    background: linear-gradient(
+      140deg,
+      color-mix(in srgb, var(--color-av-blue) 18%, transparent),
+      transparent 40%,
+      color-mix(in srgb, var(--color-av-green) 12%, transparent)
+    );
+    background-size: 200% 200%;
+  }
+
+  @keyframes gradient-drift {
+    0%,
+    100% {
+      background-position: 0% 40%;
+    }
+    50% {
+      background-position: 100% 60%;
+    }
+  }
+
+  /* —— 4. Card elevation —— */
+  .card-elevated {
+    transition:
+      transform var(--motion-base) var(--ease-smooth),
+      box-shadow var(--motion-base) var(--ease-smooth),
+      border-color var(--motion-fast) ease;
+  }
+
+  @media (hover: hover) {
+    .card-elevated:hover {
+      transform: translateY(-4px);
+      box-shadow:
+        0 8px 24px -8px rgba(11, 15, 20, 0.12),
+        0 24px 56px -24px color-mix(in srgb, var(--color-av-blue) 32%, transparent);
+      border-color: color-mix(in srgb, var(--color-av-blue) 22%, var(--color-av-surface-muted));
+    }
+  }
+
+  /* —— 5. Nav indicators —— */
+  .nav-desktop-link {
+    position: relative;
+  }
+
+  .nav-desktop-link::after {
+    content: '';
+    position: absolute;
+    left: 0.75rem;
+    right: 0.75rem;
+    bottom: 0.35rem;
+    height: 2px;
+    border-radius: 2px;
+    background: linear-gradient(90deg, var(--color-av-blue), var(--color-av-green));
+    transform: scaleX(0);
+    transform-origin: left center;
+    transition: transform var(--motion-base) var(--ease-out);
+  }
+
+  @media (hover: hover) {
+    .nav-desktop-link:hover::after,
+    .nav-desktop-link:focus-visible::after {
+      transform: scaleX(1);
+    }
+  }
+
+  /* —— 7. Staggered grid entrance (CSS layer; complements scroll reveal) —— */
+  .stagger-grid > * {
+    --stagger: 0;
+    animation: stagger-rise var(--motion-slow) var(--ease-out) both;
+    animation-delay: calc(var(--stagger) * 70ms + 80ms);
+  }
+
+  @keyframes stagger-rise {
+    from {
+      opacity: 0;
+      transform: translateY(18px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* When GSAP reveal runs, avoid double-fade fight: let GSAP own opacity on [data-reveal] */
+  [data-reveal].stagger-grid > *,
+  .stagger-grid > [data-reveal] {
+    animation: none;
+  }
+
+  .stagger-grid > *:nth-child(1) {
+    --stagger: 0;
+  }
+  .stagger-grid > *:nth-child(2) {
+    --stagger: 1;
+  }
+  .stagger-grid > *:nth-child(3) {
+    --stagger: 2;
+  }
+  .stagger-grid > *:nth-child(4) {
+    --stagger: 3;
+  }
+  .stagger-grid > *:nth-child(5) {
+    --stagger: 4;
+  }
+  .stagger-grid > *:nth-child(6) {
+    --stagger: 5;
+  }
+  .stagger-grid > *:nth-child(7) {
+    --stagger: 6;
+  }
+  .stagger-grid > *:nth-child(8) {
+    --stagger: 7;
+  }
+
+  /* —— 8. Decorative lines / geometry —— */
+  .section-deco {
+    position: relative;
+  }
+
+  .section-deco::after {
+    content: '';
+    position: absolute;
+    top: 2.5rem;
+    left: 50%;
+    width: min(90%, 12rem);
+    height: 1px;
+    transform: translateX(-50%) scaleX(0.35);
+    background: linear-gradient(
+      90deg,
+      transparent,
+      color-mix(in srgb, var(--color-av-blue) 70%, transparent),
+      color-mix(in srgb, var(--color-av-green) 50%, transparent),
+      transparent
+    );
+    animation: line-breathe 6s var(--ease-smooth) infinite;
+    pointer-events: none;
+    opacity: 0.65;
+  }
+
+  .section-deco-line {
+    display: block;
+    height: 2px;
+    width: 3rem;
+    margin-top: 0.75rem;
+    background: linear-gradient(90deg, var(--color-av-blue), var(--color-av-green));
+    transform-origin: left;
+    transition: width var(--motion-base) var(--ease-out);
+  }
+
+  .group:hover .section-deco-line,
+  .group:focus-within .section-deco-line {
+    width: 4.5rem;
+  }
+
+  @keyframes line-breathe {
+    0%,
+    100% {
+      transform: translateX(-50%) scaleX(0.35);
+      opacity: 0.45;
+    }
+    50% {
+      transform: translateX(-50%) scaleX(1);
+      opacity: 0.85;
+    }
+  }
+
+  .geo-accent {
+    pointer-events: none;
+    position: absolute;
+    width: 10rem;
+    height: 10rem;
+    border: 1px solid color-mix(in srgb, var(--color-av-blue) 18%, transparent);
+    border-radius: 9999px;
+    animation: geo-spin 28s linear infinite;
+    opacity: 0.35;
+  }
+
+  @keyframes geo-spin {
+    to {
+      transform: rotate(360deg);
+    }
+  }
+
+  .geo-accent-slow {
+    animation-duration: 36s;
+  }
+
+  /* —— 9. Accordion / panel transitions —— */
+  .accordion-shell {
+    transition: border-color var(--motion-fast) ease, box-shadow var(--motion-base) var(--ease-smooth);
+  }
+
+  .accordion-shell.is-open {
+    border-color: color-mix(in srgb, var(--color-av-blue) 28%, var(--color-av-surface-muted));
+    box-shadow: 0 12px 32px -20px rgba(11, 15, 20, 0.15);
+  }
+
+  .accordion-chevron {
+    transition: transform var(--motion-base) var(--ease-smooth);
+  }
+
+  .accordion-shell.is-open .accordion-chevron {
+    transform: rotate(180deg);
+  }
+
+  .accordion-panel {
+    display: grid;
+    grid-template-rows: 0fr;
+    transition: grid-template-rows var(--motion-base) var(--ease-smooth);
+  }
+
+  .accordion-shell.is-open .accordion-panel {
+    grid-template-rows: 1fr;
+  }
+
+  .accordion-panel-inner {
+    overflow: hidden;
+    min-height: 0;
+    opacity: 0;
+    transform: translateY(-6px);
+    transition:
+      opacity var(--motion-base) var(--ease-smooth),
+      transform var(--motion-base) var(--ease-smooth);
+  }
+
+  .accordion-shell.is-open .accordion-panel-inner {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  /* —— Room / solution tabs —— */
+  .room-tab {
+    position: relative;
+    overflow: hidden;
+    transition:
+      color var(--motion-fast) ease,
+      background-color var(--motion-fast) ease,
+      border-color var(--motion-fast) ease,
+      box-shadow var(--motion-base) var(--ease-smooth),
+      transform var(--motion-fast) var(--ease-smooth);
+  }
+
+  .room-tab[aria-selected='true'] {
+    box-shadow: 0 10px 28px -16px rgba(11, 15, 20, 0.35);
+  }
+
+  .room-tab::before {
+    content: '';
+    position: absolute;
+    left: 0;
+    bottom: 0;
+    height: 2px;
+    width: 100%;
+    background: linear-gradient(90deg, var(--color-av-blue), var(--color-av-green));
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--motion-base) var(--ease-out);
+  }
+
+  .room-tab[aria-selected='true']::before {
+    transform: scaleX(1);
+  }
+
+  /* Panel cross-fade on desktop (content swap) */
+  .room-panel-animate {
+    animation: panel-in var(--motion-slow) var(--ease-out) both;
+  }
+
+  @keyframes panel-in {
+    from {
+      opacity: 0.6;
+      transform: translateY(8px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* —— 10. Form / field polish —— */
+  .field-input {
+    transition:
+      border-color var(--motion-fast) ease,
+      box-shadow var(--motion-fast) ease,
+      background-color var(--motion-fast) ease;
+  }
+
+  /* —— Reduced motion —— */
+  @media (prefers-reduced-motion: reduce) {
+    .btn-magnetic:hover {
+      transform: none;
+    }
+
+    .band-gradient-animated::before,
+    .section-deco::after,
+    .geo-accent,
+    .marquee-track {
+      animation: none !important;
+    }
+
+    .stagger-grid > * {
+      animation: none;
+      opacity: 1;
+    }
+
+    .img-reveal img,
+    .content-img {
+      animation: none;
+      transform: none;
+    }
+
+    .accordion-panel,
+    .accordion-panel-inner,
+    .room-panel-animate {
+      transition: none;
+      animation: none;
+    }
+
+    .accordion-shell:not(.is-open) .accordion-panel-inner {
+      opacity: 0;
+    }
+
+    .accordion-shell.is-open .accordion-panel-inner {
+      opacity: 1;
+    }
+  }
+}

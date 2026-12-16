@@ -2,6 +2,7 @@ import { useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
 import { useGSAP } from '@gsap/react'
+import ScrollReveal from '../components/ScrollReveal'
 import SectionHeading from '../components/SectionHeading'
 import { support } from '../data/content'
 
@@ -22,20 +23,35 @@ export default function SupportSection() {
       })
 
       mm.add('(prefers-reduced-motion: no-preference)', () => {
-        lines.forEach((line) => {
+        const tl = gsap.timeline({
+          scrollTrigger: {
+            trigger: root.current,
+            start: 'top 65%',
+            toggleActions: 'play none none reverse',
+          },
+        })
+        lines.forEach((line, i) => {
           const len = line.getTotalLength?.() ?? 200
           gsap.set(line, { strokeDasharray: len, strokeDashoffset: len, opacity: 0.9 })
-          gsap.to(line, {
-            strokeDashoffset: 0,
-            duration: 1.2,
-            ease: 'power2.inOut',
+          tl.to(line, { strokeDashoffset: 0, duration: 0.55, ease: 'power2.inOut' }, i * 0.08)
+        })
+        const nodes = gsap.utils.toArray('.support-node', root.current)
+        gsap.fromTo(
+          nodes,
+          { scale: 0, opacity: 0, transformOrigin: '50% 50%' },
+          {
+            scale: 1,
+            opacity: 1,
+            duration: 0.45,
+            stagger: 0.06,
+            ease: 'back.out(1.6)',
             scrollTrigger: {
               trigger: root.current,
-              start: 'top 60%',
+              start: 'top 58%',
               toggleActions: 'play none none reverse',
             },
-          })
-        })
+          },
+        )
       })
 
       return () => mm.revert()
@@ -44,19 +60,33 @@ export default function SupportSection() {
   )
 
   return (
-    <section id="support" ref={root} data-nav-surface="dark" className="section-pad band-dark-soft relative">
-      <div className="container-av">
-        <SectionHeading title={support.heading} subtitle={support.description} eyebrow={support.badge} />
-        <p className="display-heading text-2xl md:text-3xl text-av-white max-w-3xl mb-6">{support.headline}</p>
-        <ul className="flex flex-wrap gap-3 mb-10">
-          {support.pillars.map((p) => (
-            <li key={p} className="px-4 py-2 rounded-full text-sm font-semibold bg-av-blue/15 text-av-blue border border-av-blue/30">
-              {p}
-            </li>
-          ))}
-        </ul>
+    <section id="support" ref={root} data-nav-surface="dark" className="section-pad pro-surface-dark">
+      <ScrollReveal className="pro-container">
+        <div className="pro-split pro-split--50 items-start gap-10 lg:gap-14">
+          <div>
+            <SectionHeading title={support.heading} subtitle={support.description} eyebrow={support.badge} />
+            <p data-reveal className="pro-title text-white text-xl sm:text-2xl !normal-case tracking-normal max-w-xl mb-6">
+              {support.headline}
+            </p>
+            <ul className="flex flex-wrap gap-2 mb-0">
+              {support.pillars.map((p, i) => (
+                <li
+                  key={p}
+                  data-reveal
+                  data-reveal-delay={String(0.05 * i)}
+                  className="px-3 py-2 rounded-md text-xs sm:text-sm font-semibold bg-white/5 text-av-blue border border-white/10"
+                >
+                  {p}
+                </li>
+              ))}
+            </ul>
+          </div>
 
-        <div className="relative rounded-sm border border-white/10 bg-av-night-card p-4 md:p-8 aspect-[16/10] max-h-[480px]">
+          <div
+            data-reveal
+            data-reveal-delay="0.1"
+            className="relative pro-card-dark pro-media-frame p-3 sm:p-4 md:p-6 aspect-[4/3] lg:aspect-square max-h-[min(72vh,520px)] w-full"
+          >
           <svg viewBox="0 0 100 100" className="w-full h-full" role="img" aria-label="Pan-India support network from Mumbai">
             <defs>
               <radialGradient id="hub-glow" cx="50%" cy="50%" r="50%">
@@ -80,7 +110,7 @@ export default function SupportSection() {
             ))}
             <circle cx={mumbai.x} cy={mumbai.y} r="6" fill="url(#hub-glow)" />
             {support.cities.map((city) => (
-              <g key={city.id}>
+              <g key={city.id} className="support-node">
                 <circle
                   cx={city.x}
                   cy={city.y}
@@ -105,8 +135,9 @@ export default function SupportSection() {
               {support.baseCity} (Base)
             </text>
           </svg>
+          </div>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   )
 }

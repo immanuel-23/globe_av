@@ -1,11 +1,9 @@
 const variants = {
-  primary:
-    'bg-av-blue text-av-night hover:bg-av-white focus-visible:ring-av-blue shadow-[0_0_24px_-6px_#18A8DE]',
+  primary: 'bg-av-night text-white hover:bg-av-blue hover:text-av-night border border-av-night hover:border-av-blue',
   secondary:
-    'border border-av-night/20 text-av-night hover:border-av-blue hover:text-av-blue bg-white/70 backdrop-blur-sm',
-  green:
-    'bg-av-green text-av-white hover:bg-av-green/90 focus-visible:ring-av-green',
-  light: 'bg-av-night text-av-white hover:bg-av-blue hover:text-av-night',
+    'border border-av-night/15 text-av-night hover:border-av-blue hover:text-av-blue bg-white hover:bg-av-surface',
+  green: 'bg-av-green text-white hover:bg-av-green/92 border border-av-green',
+  light: 'bg-white text-av-night hover:bg-av-blue hover:text-white border border-white/20',
 }
 
 export default function Button({
@@ -18,7 +16,7 @@ export default function Button({
   ...rest
 }) {
   const base =
-    'inline-flex items-center justify-center gap-2 min-h-11 px-6 py-2.5 rounded-sm text-sm font-semibold tracking-wide transition-colors duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-offset-2 focus-visible:ring-offset-av-night'
+    'btn-magnetic tap-active inline-flex items-center justify-center gap-2 min-h-11 px-7 py-2.5 rounded-md text-sm font-semibold tracking-wide focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-av-blue/40 focus-visible:ring-offset-2'
 
   const classes = `${base} ${variants[variant] ?? variants.primary} ${className}`
 

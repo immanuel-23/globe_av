@@ -4,45 +4,54 @@ export default function Footer() {
   const year = 2026
 
   return (
-    <footer data-nav-surface="dark" className="band-dark border-t border-white/10 pb-28 lg:pb-10 pt-10">
-      <div className="container-av px-4 sm:px-6 lg:px-8 grid md:grid-cols-3 gap-8">
-        <div>
-          <img src={branding.logo} alt={branding.logoAlt} className="h-8 mb-4" width={180} height={36} loading="lazy" />
-          <p className="text-sm text-av-gray">{site.tagline}</p>
-        </div>
-        <nav aria-label="Footer">
-          <p className="display-heading text-sm text-av-white mb-3">Navigate</p>
-          <ul className="grid grid-cols-2 gap-2 text-sm text-av-gray-light">
-            {navLinks.map((link) => (
-              <li key={link.id}>
-                <a href={`#${link.id}`} className="hover:text-av-blue min-h-11 inline-flex items-center">
-                  {link.label}
+    <footer data-nav-surface="dark" className="pro-surface-dark border-t border-white/10 pb-28 lg:pb-12 pt-14 lg:pt-16">
+      <div className="pro-container">
+        <div className="pro-footer-grid">
+          <div className="lg:col-span-4">
+            <img src={branding.logo} alt={branding.logoAlt} className="h-8 mb-5 opacity-95" width={180} height={36} loading="lazy" />
+            <p className="pro-body-copy-dark max-w-sm">{site.tagline}</p>
+            <p className="mt-4 text-xs font-semibold tracking-wide text-av-green uppercase">{site.allIndiaBadge}</p>
+          </div>
+
+          <nav className="lg:col-span-3" aria-label="Footer">
+            <p className="display-heading text-xs tracking-[0.18em] text-white/90 mb-4">Navigate</p>
+            <ul className="space-y-1 text-sm text-av-gray-light">
+              {navLinks.map((link) => (
+                <li key={link.id}>
+                  <a href={`#${link.id}`} className="hover:text-av-blue min-h-10 inline-flex items-center transition-colors">
+                    {link.label}
+                  </a>
+                </li>
+              ))}
+            </ul>
+          </nav>
+
+          <div className="lg:col-span-5 text-sm text-av-gray-light">
+            <p className="display-heading text-xs tracking-[0.18em] text-white/90 mb-4">Contact</p>
+            <address className="not-italic leading-relaxed">
+              {contact.address.line1}
+              <br />
+              {contact.address.line2}
+              <br />
+              {contact.address.line3}
+            </address>
+            <p className="mt-4 flex flex-col sm:flex-row sm:flex-wrap gap-x-4 gap-y-2">
+              {contact.phones.map((phone) => (
+                <a key={phone.tel} href={`tel:${phone.tel}`} className="hover:text-av-blue transition-colors font-medium text-white/90">
+                  {phone.display}
                 </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-        <div className="text-sm text-av-gray-light">
-          <p className="display-heading text-sm text-av-white mb-3">Mumbai</p>
-          <p>
-            {contact.address.line1}
-            <br />
-            {contact.address.line3}
-          </p>
-          <p className="mt-3">
-            <a href={`tel:${contact.phones[0].tel}`} className="hover:text-av-blue">
-              {contact.phones[0].display}
-            </a>
-            {' · '}
-            <a href={`mailto:${contact.email}`} className="hover:text-av-blue">
-              {contact.email}
-            </a>
-          </p>
+              ))}
+              <a href={`mailto:${contact.email}`} className="hover:text-av-blue transition-colors break-all">
+                {contact.email}
+              </a>
+            </p>
+          </div>
         </div>
+
+        <p className="mt-12 pt-6 border-t border-white/10 text-xs text-av-gray">
+          © {year} {site.name}. {site.allIndiaBadge}.
+        </p>
       </div>
-      <p className="container-av px-4 sm:px-6 lg:px-8 mt-10 text-xs text-av-gray">
-        © {year} {site.name}. {site.allIndiaBadge}.
-      </p>
     </footer>
   )
 }

@@ -15,78 +15,51 @@ export default function SolutionsSection() {
     () => {
       const cards = gsap.utils.toArray('.solution-card')
       const mm = gsap.matchMedia(root)
-
-      mm.add('(prefers-reduced-motion: reduce)', () => {
-        gsap.set(cards, { opacity: 1, clearProps: 'filter,transform' })
-      })
-
+      mm.add('(prefers-reduced-motion: reduce)', () => gsap.set(cards, { opacity: 1, clearProps: 'all' }))
       mm.add('(prefers-reduced-motion: no-preference)', () => {
         cards.forEach((card, i) => {
-          const img = card.querySelector('.solution-img')
-          if (img) gsap.set(img, { filter: 'brightness(0.85)', scale: 1.03 })
           gsap.fromTo(
             card,
-            { opacity: 0, y: 64, scale: 0.97 },
+            { opacity: 0, y: 40 },
             {
               opacity: 1,
               y: 0,
-              scale: 1,
-              duration: 0.85,
-              delay: i * 0.05,
+              duration: 0.7,
+              delay: i * 0.04,
               ease: 'power3.out',
               scrollTrigger: { trigger: card, start: 'top 92%', toggleActions: 'play none none reverse' },
             },
           )
         })
       })
-
-      mm.add('(min-width: 1024px) and (prefers-reduced-motion: no-preference)', () => {
-        cards.forEach((card) => {
-          const img = card.querySelector('.solution-img')
-          if (!img) return
-          card.addEventListener('mouseenter', () => {
-            gsap.to(img, { filter: 'brightness(1)', scale: 1, duration: 0.5, ease: 'power2.out' })
-            gsap.to(card, { y: -6, duration: 0.4, ease: 'power2.out' })
-          })
-          card.addEventListener('mouseleave', () => {
-            gsap.to(img, { filter: 'brightness(0.88)', scale: 1.03, duration: 0.35 })
-            gsap.to(card, { y: 0, duration: 0.4 })
-          })
-        })
-      })
-
       return () => mm.revert()
     },
     { scope: root },
   )
 
   return (
-    <section id="solutions" ref={root} data-nav-surface="light" className="section-pad band-light">
-      <ScrollReveal className="container-av">
+    <section id="solutions" ref={root} data-nav-surface="light" className="section-pad pro-surface-white">
+      <ScrollReveal className="pro-container">
         <SectionHeading title={solutions.heading} subtitle={solutions.intro} align="center" eyebrow="Environments" light />
-        <ul className="grid md:grid-cols-2 xl:grid-cols-12 gap-4 md:gap-5">
-          {solutions.items.map((item, i) => {
-            const span =
-              i === 0 ? 'xl:col-span-7 xl:row-span-2' : i === 1 ? 'xl:col-span-5' : i < 4 ? 'xl:col-span-4' : 'xl:col-span-4'
-            return (
-              <li key={item.id} className={`solution-card relative ${span}`}>
-                <article className="h-full min-h-[200px] md:min-h-[240px] rounded-2xl overflow-hidden border border-av-surface-muted bg-white shadow-[0_16px_40px_-24px_rgba(11,15,20,0.35)] group cursor-pointer focus-within:ring-2 focus-within:ring-av-blue">
-                  <img
-                    src={item.image}
-                    alt={item.alt}
-                    loading="lazy"
-                    decoding="async"
-                    className="solution-img absolute inset-0 w-full h-full object-cover"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-av-night/85 via-av-night/25 to-transparent" />
-                  <div className="relative p-5 md:p-6 flex flex-col justify-end min-h-[inherit]">
-                    <h3 className="display-heading text-2xl md:text-3xl text-white">{item.title}</h3>
-                    <span className="mt-2 h-0.5 w-12 bg-av-blue scale-x-0 group-hover:scale-x-100 group-focus-within:scale-x-100 transition-transform origin-left duration-300" />
-                  </div>
-                </article>
-              </li>
-            )
-          })}
+        <ul className="pro-solutions-grid">
+          {solutions.items.map((item, i) => (
+            <li key={item.id} className={`solution-card ${i === 0 ? 'pro-solution-feature' : ''}`}>
+              <article className="group relative h-full min-h-[240px] overflow-hidden rounded-lg pro-card img-reveal">
+                <img
+                  src={item.image}
+                  alt={item.alt}
+                  loading="lazy"
+                  decoding="async"
+                  className="solution-img content-img absolute inset-0 w-full h-full object-cover img-reveal-target"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-av-night/90 via-av-night/35 to-av-night/10" />
+                <div className="relative z-[2] flex flex-col justify-end h-full min-h-[inherit] p-5 sm:p-6">
+                  <h3 className="display-heading text-xl sm:text-2xl text-white max-w-[18ch]">{item.title}</h3>
+                  <span className="mt-3 block h-px w-10 bg-av-blue origin-left scale-x-0 group-hover:scale-x-100 transition-transform duration-500 ease-[var(--ease-smooth)]" />
+                </div>
+              </article>
+            </li>
+          ))}
         </ul>
       </ScrollReveal>
     </section>

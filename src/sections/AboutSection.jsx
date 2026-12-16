@@ -4,33 +4,37 @@ import { about, site } from '../data/content'
 
 export default function AboutSection() {
   return (
-    <section id="about" data-nav-surface="light" className="section-pad band-light-muted mesh-light">
-      <ScrollReveal className="container-av">
-        <SectionHeading title={about.heading} subtitle={site.motto} light eyebrow="Globe AV Enterprise" align="center" />
-        <div className="grid lg:grid-cols-12 gap-10 lg:gap-14">
-          <div
-            data-reveal
-            data-reveal-delay="0.05"
-            className="lg:col-span-7 space-y-4 text-av-night/85 text-base md:text-lg leading-relaxed"
-          >
-            {about.paragraphs.map((p) => (
-              <p key={p.slice(0, 40)}>{p}</p>
-            ))}
+    <section id="about" data-nav-surface="light" className="section-pad pro-surface-white">
+      <ScrollReveal className="pro-container">
+        <div className="pro-split pro-split--50 items-start gap-12">
+          <div className="lg:sticky lg:top-28 self-start">
+            <SectionHeading title={about.heading} subtitle={site.motto} light eyebrow="Globe AV Enterprise" />
           </div>
-          <ul className="lg:col-span-5 flex flex-col gap-5">
-            {about.principles.map((item, i) => (
-              <li
-                key={item.num}
-                data-reveal
-                data-reveal-delay={String(0.08 + i * 0.07)}
-                className="card-elevated relative pl-5 border-l-4 border-l-av-blue py-4 pr-5"
-              >
-                <span className="display-heading text-av-green text-lg">{item.num}</span>
-                <h3 className="display-heading text-xl text-av-night mt-1 mb-2">{item.title}</h3>
-                <p className="text-sm md:text-base text-av-night/75">{item.text}</p>
-              </li>
-            ))}
-          </ul>
+          <div className="space-y-10">
+            <div className="pro-body-copy space-y-5">
+              {about.paragraphs.map((p) => (
+                <p key={p.slice(0, 40)} data-reveal data-reveal-delay="0.05">
+                  {p}
+                </p>
+              ))}
+            </div>
+            <ul className="space-y-4 border-t border-av-surface-muted pt-8">
+              {about.principles.map((item, i) => (
+                <li
+                  key={item.num}
+                  data-reveal
+                  data-reveal-delay={String(0.06 + i * 0.06)}
+                  className="pro-card pro-card-pad grid grid-cols-[auto_1fr] gap-4 sm:gap-5"
+                >
+                  <span className="display-heading text-2xl text-av-blue leading-none">{item.num}</span>
+                  <div>
+                    <h3 className="display-heading text-lg sm:text-xl text-av-night mb-2">{item.title}</h3>
+                    <p className="pro-body-copy text-sm sm:text-base">{item.text}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </div>
         </div>
       </ScrollReveal>
     </section>
