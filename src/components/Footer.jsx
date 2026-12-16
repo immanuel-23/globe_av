@@ -8,7 +8,9 @@ export default function Footer() {
       <div className="pro-container">
         <div className="pro-footer-grid">
           <div className="lg:col-span-4">
-            <img src={branding.logo} alt={branding.logoAlt} className="h-8 mb-5 opacity-95" width={180} height={36} loading="lazy" />
+            <div className="inline-flex rounded-md border border-white/10 bg-white px-3 py-2 mb-5">
+              <img src={branding.logo} alt={branding.logoAlt} className="h-8 w-auto max-w-[180px] object-contain" width={180} height={36} loading="lazy" />
+            </div>
             <p className="pro-body-copy-dark max-w-sm">{site.tagline}</p>
             <p className="mt-4 text-xs font-semibold tracking-wide text-av-green uppercase">{site.allIndiaBadge}</p>
           </div>

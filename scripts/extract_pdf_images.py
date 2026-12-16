@@ -35,6 +35,7 @@ def main() -> None:
     doc = pymupdf.open(PDF)
 
     assets = {
+        "cover-hero.jpg": 5,
         "logo-globe-av.jpg": 14,
         "conference-rooms.jpg": 272,
         "board-rooms.jpg": 279,

@@ -1,16 +1,29 @@
-import { forwardRef, useEffect, useRef, useState } from 'react'
+import { forwardRef, useEffect, useMemo, useRef, useState } from 'react'
 import gsap from 'gsap'
 import { useGSAP } from '@gsap/react'
-import { Menu, X } from 'lucide-react'
+import { ChevronDown, Menu, X } from 'lucide-react'
 import { branding, contact, navLinks, site } from '../data/content'
+import { useActiveSection } from '../hooks/useActiveSection'
 import { useNavSurface } from '../hooks/useNavSurface'
+
+const PRIMARY_IDS = ['about', 'process', 'services', 'solutions', 'contact']
+const MORE_IDS = ['rooms', 'industries', 'why-us', 'clients', 'support']
 
 export default function Navbar() {
   const [open, setOpen] = useState(false)
+  const [moreOpen, setMoreOpen] = useState(false)
   const [scrolled, setScrolled] = useState(false)
   const surface = useNavSurface()
   const isLight = surface === 'light'
   const panelRef = useRef(null)
+  const moreRef = useRef(null)
+
+  const sectionIds = useMemo(() => navLinks.map((l) => l.id), [])
+  const activeId = useActiveSection(sectionIds)
+
+  const primaryLinks = useMemo(() => navLinks.filter((l) => PRIMARY_IDS.includes(l.id)), [])
+  const moreLinks = useMemo(() => navLinks.filter((l) => MORE_IDS.includes(l.id)), [])
+  const moreContainsActive = MORE_IDS.includes(activeId)
 
   useEffect(() => {
     const onScroll = () => setScrolled(window.scrollY > 12)
@@ -25,6 +38,22 @@ export default function Navbar() {
       document.body.style.overflow = ''
     }
   }, [open])
+
+  useEffect(() => {
+    if (!moreOpen) return
+    const onDoc = (e) => {
+      if (moreRef.current && !moreRef.current.contains(e.target)) setMoreOpen(false)
+    }
+    const onKey = (e) => {
+      if (e.key === 'Escape') setMoreOpen(false)
+    }
+    document.addEventListener('mousedown', onDoc)
+    document.addEventListener('keydown', onKey)
+    return () => {
+      document.removeEventListener('mousedown', onDoc)
+      document.removeEventListener('keydown', onKey)
+    }
+  }, [moreOpen])
 
   useGSAP(
     () => {
@@ -45,10 +74,16 @@ export default function Navbar() {
   const shell = scrolled || open ? (isLight ? 'pro-nav-shell is-scrolled' : 'pro-nav-shell is-scrolled-dark') : 'pro-nav-shell'
 
   const linkClass = isLight ? 'text-av-night/72 hover:text-av-night' : 'text-av-gray-light hover:text-white'
+  const activeClass = isLight ? '!text-av-night font-semibold' : '!text-white font-semibold'
+
+  const navLinkClass = (id) =>
+    `nav-desktop-link px-2.5 xl:px-3 py-2 text-[0.75rem] xl:text-[0.8125rem] font-medium tracking-wide transition-colors rounded-md ${linkClass} ${
+      activeId === id ? `is-active ${activeClass}` : ''
+    }`
 
   return (
     <header className={`fixed top-0 inset-x-0 z-50 ${shell}`}>
-      <div className="pro-container flex items-center justify-between h-[4.25rem] lg:h-[4.75rem] gap-4">
+      <div className="pro-container flex items-center justify-between h-[4.25rem] lg:h-[4.75rem] gap-3 lg:gap-4">
         <a href="#hero" className="flex items-center shrink-0 min-h-11" aria-label={site.name}>
           <img
             src={branding.logo}
@@ -59,23 +94,57 @@ export default function Navbar() {
           />
         </a>
 
-        <nav className="hidden lg:flex items-center gap-0.5 flex-1 justify-center max-w-3xl mx-4" aria-label="Primary">
-          {navLinks.map((link) => (
-            <a
-              key={link.id}
-              href={`#${link.id}`}
-              className={`nav-desktop-link px-3 py-2 text-[0.8125rem] font-medium tracking-wide transition-colors rounded-md ${linkClass}`}
-            >
+        <nav className="hidden lg:flex items-center gap-0.5 flex-1 justify-center min-w-0" aria-label="Primary">
+          {primaryLinks.map((link) => (
+            <a key={link.id} href={`#${link.id}`} className={navLinkClass(link.id)}>
               {link.label}
             </a>
           ))}
+
+          <div ref={moreRef} className="relative">
+            <button
+              type="button"
+              className={`nav-desktop-link inline-flex items-center gap-1 px-2.5 xl:px-3 py-2 text-[0.75rem] xl:text-[0.8125rem] font-medium tracking-wide transition-colors rounded-md ${linkClass} ${
+                moreContainsActive ? `is-active ${activeClass}` : ''
+              }`}
+              aria-expanded={moreOpen}
+              aria-haspopup="true"
+              onClick={() => setMoreOpen((v) => !v)}
+            >
+              More
+              <ChevronDown size={14} className={`transition-transform ${moreOpen ? 'rotate-180' : ''}`} aria-hidden />
+            </button>
+            <div
+              className={`absolute left-1/2 -translate-x-1/2 top-full pt-2 min-w-[12.5rem] transition-[opacity,transform] duration-200 ${
+                moreOpen ? 'opacity-100 translate-y-0 pointer-events-auto' : 'opacity-0 -translate-y-1 pointer-events-none'
+              }`}
+              role="menu"
+            >
+              <div className="rounded-lg border border-av-surface-muted bg-white shadow-[0_20px_50px_-24px_rgba(11,15,20,0.35)] py-1.5">
+                {moreLinks.map((link) => (
+                  <a
+                    key={link.id}
+                    href={`#${link.id}`}
+                    role="menuitem"
+                    className={`block px-4 py-2.5 text-sm text-av-night/80 hover:bg-av-surface hover:text-av-night ${activeId === link.id ? 'font-semibold text-av-blue bg-av-surface/80' : ''}`}
+                    onClick={() => setMoreOpen(false)}
+                  >
+                    {link.label}
+                  </a>
+                ))}
+              </div>
+            </div>
+          </div>
         </nav>
 
-        <div className="hidden lg:flex items-center gap-5 shrink-0">
-          <a href={`tel:${primaryPhone.tel}`} className={`text-sm font-medium min-h-11 inline-flex items-center ${linkClass}`}>
+        <div className="hidden lg:flex items-center gap-3 xl:gap-5 shrink-0">
+          <a
+            href={`tel:${primaryPhone.tel}`}
+            className={`hidden xl:inline-flex text-sm font-medium min-h-11 items-center ${linkClass}`}
+          >
             {primaryPhone.display}
           </a>
-          <a href="#contact" className="btn-magnetic inline-flex items-center min-h-11 px-6 text-sm font-semibold bg-av-blue text-av-night rounded-md hover:bg-av-night hover:text-white">
+          <a href="#contact" className="btn-magnetic inline-flex items-center min-h-11 px-4 xl:px-6 text-sm font-semibold bg-av-blue text-av-night rounded-md hover:bg-av-night hover:text-white">
             Send enquiry
           </a>
         </div>
@@ -92,12 +161,12 @@ export default function Navbar() {
         </button>
       </div>
 
-      <LinkPanel ref={panelRef} open={open} onClose={() => setOpen(false)} />
+      <LinkPanel ref={panelRef} open={open} activeId={activeId} onClose={() => setOpen(false)} />
     </header>
   )
 }
 
-const LinkPanel = forwardRef(function LinkPanel({ open, onClose }, ref) {
+const LinkPanel = forwardRef(function LinkPanel({ open, activeId, onClose }, ref) {
   return (
     <div
       ref={ref}
@@ -113,7 +182,9 @@ const LinkPanel = forwardRef(function LinkPanel({ open, onClose }, ref) {
             key={link.id}
             href={`#${link.id}`}
             onClick={onClose}
-            className="mobile-nav-link min-h-12 flex items-center px-3 text-base text-white/90 border-b border-white/5 hover:text-av-blue"
+            className={`mobile-nav-link min-h-12 flex items-center px-3 text-base border-b border-white/5 hover:text-av-blue ${
+              activeId === link.id ? 'text-av-blue font-semibold' : 'text-white/90'
+            }`}
           >
             {link.label}
           </a>

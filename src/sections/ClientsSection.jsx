@@ -11,12 +11,9 @@ export default function ClientsSection() {
     <section id="clients" data-nav-surface="light" className="section-pad pro-surface-light overflow-hidden">
       <ScrollReveal className="pro-container">
         <SectionHeading title={clients.heading} eyebrow="Trust" align="center" light />
-        <p data-reveal className="text-center pro-body-copy text-sm mb-8 max-w-md mx-auto">
-          Hover or focus the strip to pause.
-        </p>
         <div
           data-reveal
-          data-reveal-delay="0.08"
+          className="mt-8"
           className={`relative mb-16 ${paused ? 'marquee-paused' : ''}`}
           onMouseEnter={() => setPaused(true)}
           onMouseLeave={() => setPaused(false)}

@@ -25,7 +25,7 @@ export default function SolutionsSection() {
               opacity: 1,
               y: 0,
               duration: 0.7,
-              delay: i * 0.04,
+              delay: i * 0.02,
               ease: 'power3.out',
               scrollTrigger: { trigger: card, start: 'top 92%', toggleActions: 'play none none reverse' },
             },

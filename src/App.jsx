@@ -1,3 +1,4 @@
+import JsonLd from './components/JsonLd'
 import Navbar from './components/Navbar'
 import MobileActionBar from './components/MobileActionBar'
 import PageMotion from './components/PageMotion'
@@ -17,6 +18,7 @@ import ContactSection from './sections/ContactSection'
 export default function App() {
   return (
     <>
+      <JsonLd />
       <PageMotion />
       <Navbar />
       <main className="main-scroll pb-[calc(4.5rem+env(safe-area-inset-bottom))] lg:pb-0">

@@ -38,6 +38,16 @@
     overflow-x: hidden;
   }
 
+  main section[id] {
+    scroll-margin-top: 5.75rem;
+  }
+
+  @media (min-width: 1024px) {
+    main section[id] {
+      scroll-margin-top: 6.25rem;
+    }
+  }
+
   ::selection {
     @apply bg-av-blue/30 text-av-white;
   }

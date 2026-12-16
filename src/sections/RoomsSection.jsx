@@ -32,7 +32,7 @@ export default function RoomsSection() {
 
 function EngineTabs({ active, onSelect }) {
   return (
-    <div className="hidden lg:flex pro-tabs mb-8 max-w-full overflow-x-auto" role="tablist" aria-label="Room types">
+    <div className="hidden lg:flex pro-tabs mb-8 max-w-full flex-wrap" role="tablist" aria-label="Room types">
       {roomDetails.tabs.map((tab) => (
         <button
           key={tab.id}
