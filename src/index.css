@@ -1,0 +1,154 @@
+@import 'tailwindcss';
+
+@theme {
+  --color-av-night: #0b0f14;
+  --color-av-night-soft: #121820;
+  --color-av-night-card: #161d27;
+  --color-av-surface: #f4f7fa;
+  --color-av-surface-muted: #e8edf2;
+  --color-av-white: #ffffff;
+  --color-av-blue: #18a8de;
+  --color-av-blue-dim: #127aa3;
+  --color-av-green: #2e9b45;
+  --color-av-red: #c41e3a;
+  --color-av-gray: #8b9aab;
+  --color-av-gray-light: #c5d0dc;
+
+  --font-display: 'Rajdhani', system-ui, sans-serif;
+  --font-body: 'DM Sans', system-ui, sans-serif;
+
+  --ease-av: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+
+  body {
+    @apply bg-av-surface text-av-night font-body antialiased;
+    overflow-x: hidden;
+  }
+
+  ::selection {
+    @apply bg-av-blue/30 text-av-white;
+  }
+}
+
+@layer utilities {
+  .text-balance {
+    text-wrap: balance;
+  }
+
+  .section-pad {
+    @apply px-4 sm:px-6 lg:px-8 py-16 md:py-20 lg:py-24;
+  }
+
+  .container-av {
+    @apply mx-auto max-w-7xl w-full;
+  }
+
+  .display-heading {
+    font-family: var(--font-display);
+    @apply font-bold tracking-wide uppercase;
+  }
+
+  .glow-blue {
+    box-shadow: 0 0 40px -10px color-mix(in srgb, var(--color-av-blue) 50%, transparent);
+  }
+
+  .glow-green {
+    box-shadow: 0 0 30px -12px color-mix(in srgb, var(--color-av-green) 45%, transparent);
+  }
+
+  .band-light {
+    @apply bg-av-surface text-av-night relative;
+  }
+
+  .band-light-muted {
+    @apply bg-white text-av-night relative;
+  }
+
+  .band-dark {
+    @apply bg-av-night text-av-white relative;
+  }
+
+  .band-dark-soft {
+    @apply bg-gradient-to-b from-av-night-soft to-av-night text-av-white relative;
+  }
+
+  .band-hero {
+    background: linear-gradient(
+      165deg,
+      #0b0f14 0%,
+      #151c28 38%,
+      #e8edf2 72%,
+      #f4f7fa 100%
+    );
+    @apply text-av-night relative;
+  }
+
+  .mesh-light {
+    background-image:
+      radial-gradient(circle at 20% 20%, color-mix(in srgb, var(--color-av-blue) 12%, transparent), transparent 45%),
+      radial-gradient(circle at 80% 0%, color-mix(in srgb, var(--color-av-green) 10%, transparent), transparent 40%);
+  }
+
+  .card-elevated {
+    @apply bg-white rounded-2xl border border-av-surface-muted shadow-[0_12px_40px_-18px_rgba(11,15,20,0.18)];
+    @apply transition-[transform,box-shadow] duration-300 ease-[var(--ease-av)];
+  }
+
+  .card-elevated:hover {
+    @apply shadow-[0_20px_50px_-20px_rgba(24,168,222,0.35)] -translate-y-0.5;
+  }
+
+  .card-dark {
+    @apply bg-av-night-card rounded-2xl border border-white/10;
+  }
+
+  [data-reveal] {
+    @apply will-change-transform;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    [data-reveal] {
+      @apply will-change-auto;
+    }
+  }
+}
+
+/* Client marquee */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: marquee-scroll 80s linear infinite;
+}
+
+.marquee-paused .marquee-track {
+  animation-play-state: paused;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
+
+.field-input {
+  @apply w-full rounded-xl border border-av-surface-muted bg-av-surface px-4 py-3 text-av-night placeholder:text-av-gray outline-none transition-colors;
+  @apply focus:border-av-blue focus:ring-2 focus:ring-av-blue/20;
+}

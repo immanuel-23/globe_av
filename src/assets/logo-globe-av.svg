@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 72" fill="none" role="img" aria-label="Globe AV Enterprise">
+  <text x="0" y="28" fill="#FFFFFF" font-family="Rajdhani, Arial, sans-serif" font-size="22" font-weight="700" letter-spacing="2">GLOBE AV</text>
+  <text x="0" y="52" fill="#18A8DE" font-family="Rajdhani, Arial, sans-serif" font-size="18" font-weight="600" letter-spacing="4">ENTERPRISE</text>
+  <circle cx="248" cy="36" r="28" stroke="#18A8DE" stroke-width="2" fill="#0B0F14"/>
+  <ellipse cx="248" cy="36" rx="28" ry="10" stroke="#2E9B45" stroke-width="1.2" fill="none" opacity="0.85"/>
+  <ellipse cx="248" cy="36" rx="10" ry="28" stroke="#2E9B45" stroke-width="1.2" fill="none" opacity="0.85"/>
+  <circle cx="248" cy="36" r="4" fill="#C41E3A"/>
+</svg>
